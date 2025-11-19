@@ -1,0 +1,93 @@
+### API apresentação
+GET http://localhost/
+Accept: application/json
+
+### Listar autores
+GET http://localhost/api/autores
+Accept: application/json
+
+### Filtrar autores por nome
+GET http://localhost/api/autores?nome=Machado
+Accept: application/json
+
+### Obter autor por id
+GET http://localhost/api/autores/1
+Accept: application/json
+
+### Criar autor
+POST http://localhost/api/autores
+Content-Type: application/json
+
+{
+  "nome": "João Silva",
+  "nacionalidade": "Brasileira",
+  "data_nascimento": "1970-01-01"
+}
+
+### Atualizar autor (PUT)
+PUT http://localhost/api/autores/3
+Content-Type: application/json
+
+{
+  "nome": "João Silva Atualizado",
+  "nacionalidade": "Brasileira",
+  "data_nascimento": "1970-01-02"
+}
+
+### Patch autor
+PATCH http://localhost/api/autores/3
+Content-Type: application/json
+
+{
+  "nacionalidade": "Portuguesa"
+}
+
+### Apagar autor (só funciona se não tiver livros)
+DELETE http://localhost/api/autores/3
+
+### Listar livros
+GET http://localhost/api/livros
+Accept: application/json
+
+### Filtrar livros por título ou autor
+GET http://localhost/api/livros?titulo=Dom&autor=Machado
+Accept: application/json
+
+### Obter livro
+GET http://localhost/api/livros/1
+Accept: application/json
+
+### Criar livro
+POST http://localhost/api/livros
+Content-Type: application/json
+
+{
+  "titulo": "Novo Livro",
+  "genero": "Ficção",
+  "ano_publicacao": 2020,
+  "isbn": "123-456-789",
+  "autor_id": 1
+}
+
+### Atualizar livro (PUT)
+PUT http://localhost/api/livros/4
+Content-Type: application/json
+
+{
+  "titulo": "Novo Livro Atualizado",
+  "genero": "Ficção",
+  "ano_publicacao": 2021,
+  "isbn": "123-456-789",
+  "autor_id": 1
+}
+
+### Patch livro
+PATCH http://localhost/api/livros/4
+Content-Type: application/json
+
+{
+  "genero": "Drama"
+}
+
+### Excluir livro
+DELETE http://localhost/api/livros/4
